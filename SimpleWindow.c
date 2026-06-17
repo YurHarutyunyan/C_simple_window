@@ -1,22 +1,19 @@
-# define WINDOWS 1
-# define LINUX 2
-
-
-# define TARGET_OS WINDOWS
-#if TARGET_OS == LINUX
+# define Windows 1
+# define Linux 2
+#if TARGET_OS == Linux
 #include <X11/Xlib.h>
-#include <unistd.h>
-#elif TARGET_OS == WINDOWS
+#elif TARGET_OS == Windows
 #include <windows.h>
 #endif
 
-#if TARGET_OS == WINDOWS
+#if TARGET_OS == Windows
 
-int APIENTRY WinMain (  HINSTANCE hInst,
+int APIENTRY WinMain (
+                        HINSTANCE hInst,
                         HINSTANCE hPrevInst,
                         LPSTR lpCmdLine,
                         int nCmdShow 
-                        ){
+                    ){
     WNDCLASS wc;
     MSG msg;
     HWND hWND;
@@ -28,7 +25,6 @@ int APIENTRY WinMain (  HINSTANCE hInst,
     wc.hCursor = LoadCursor(NULL,IDC_ARROW);
     wc.hbrBackground = (HBRUSH)(COLOR_BACKGROUND);
     wc.lpszClassName = "MyBasicWindow";
-
     RegisterClass(&wc);
 
     hWND = CreateWindow("MyBasicWindow",
@@ -52,8 +48,15 @@ int APIENTRY WinMain (  HINSTANCE hInst,
     return 0 ;
 }
 
-#elif TARGET_OS == LINUX
+# endif
 
+#if TARGET_OS == Linux
+
+# ifdef DEBUG
+
+#include "stdio.h"
+
+# endif
 
 int main(void)
 {
@@ -61,13 +64,17 @@ int main(void)
     if (!display)
         return 1;
 
+    # ifdef DEBUG
+    printf("hello world\n");
+    # endif
+
     int screen = DefaultScreen(display);
 
     Window window = XCreateSimpleWindow(
         display,
         RootWindow(display, screen),
         100, 100,      // x, y
-        400, 300,      // width, height
+        400, 400,      // width, height
         1,             // border width
         BlackPixel(display, screen),
         WhitePixel(display, screen)
@@ -94,5 +101,3 @@ int main(void)
 }
 
 #endif
-
-
